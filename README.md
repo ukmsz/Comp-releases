@@ -4,27 +4,43 @@ Independent node-based compositing software for everyone.
 
 Key, roto, paint, track and build 3D projections on Windows, macOS and Linux.
 
-[Downloads](#downloads) · [Features](#comp-02-features) · [AI setup](#ai-setup) · [Community](#community-and-support)
-
-Current release: **Comp 0.2.0 beta**.
+[Download Comp 0.2.1 beta](#downloads) · [Features](#features) · [Release notes][comp-release] · [Screenshots](#screenshots) · [AI setup](#ai-setup) · [Community](#community-and-support)
 
 ![Comp workspace with a sunset composite, node graph and parameter controls.](./screenshots/comp-workspace.webp)
 
-## Comp 0.2 features
+<a id="comp-02-features"></a>
 
-Comp has 63 built-in nodes. The update adds 3D projections, local AI, new keying and image tools, and a redesigned interface.
+## Features
 
-- **Workspace and sources.** Organize graphs with named, colored backdrops, Input thumbnails and routing Dots. Input opens the content browser by default, with sequence previews and AOV inspection. Compare different nodes in multiple Viewers and save workspace layouts.
-- **Keying and edge treatment.** Combine color samples with MultiKeyer, remove spill with Despill, apDespill or CCdespill, and recover foreground color with EdgeReconstruct. BlendSpill uses the final background to treat edges. CCkey adds local AI green-screen keying.
-- **RotoPaint.** Animate splines, adjust feathering, and paint or clone in the Viewer. RGB Motion Tracking stores motion in separate Motion Takes, so hand-animated shape keys remain editable. Mute, retrack, adjust strength or bake the motion into keys.
-- **Tracking, lenses and warps.** Track points or planar surfaces for stabilization and matchmove, and export CornerPin animation. LensDistortion includes nine 3DE models and imports supported 3DE Nuke-format lens exports, including animated coefficients. GridWarp, STmap and iDistort provide other warp tools.
-- **Color and channels.** Work in 32-bit float with layered EXRs, AOVs and OpenColorIO. Grade and HueCorrect provide color correction; HueCorrect uses hue-based curves for color, luminance and spill adjustment. Shuffle, ChannelMerge and ChannelModify route and edit channels.
-- **Color Picker.** Choose colors with an HSV wheel or CIE u′v′ diagram and gamut overlays. Edit HDR working-space RGBA, temperature, magenta/green balance and intensity. Sample original Viewer pixels or regions, save colors and copy full-precision values.
-- **Local AI.** AutoMatte uses SAM3 for subject selection and MatAnyone2 for temporal matte refinement. Both can run inside Comp or through an external Worker. CCkey runs locally. Compatible model bundles are supplied separately.
-- **3D projections and rendering.** Import FBX or Alembic camera animation and project images onto cards. 3D Renderer preserves source layers and adds depth plus per-object UV, motion-vector and alpha passes. It supports camera and card motion blur, overscan and Crop to Format.
-- **Filters and motion.** Generate optical-flow vectors with MotionVector and use them in VectorBlur. Defocus supports depth maps and a Varying Kernel for elliptical or swirling bokeh. Other filters include DirectionalBlur, EdgeBlur, Glow, GodRays and temporal Denoise.
-- **Animation and expressions.** Edit parameter curves and fractional-frame keys. Drive values with expressions that use frame context, composition settings or references to other parameters. Comp supports a defined subset of ExprTK and Tcl functions and commands, rather than the full languages.
-- **Smart cache.** Reuse unchanged node results when revisiting frames or adjusting downstream controls. Lossless cache compression fits more frames within the memory budget without changing pixels.
+### Footage, node graphs and playback
+
+- **Browse footage.** Preview sequences and inspect EXR passes before importing. Import stills and sequences from paths with non-Latin file or folder names. **Favorites** reopens saved locations. **Stop** ends a scan and keeps its results. Right-click a result to open it, show it in your file browser, copy its path or add it to Favorites.
+- **Wire a graph.** By default, you can drag wires the traditional way or click two ports in turn. Drag an existing wire to reconnect it. For drag-only wiring, enable **Settings → General → Graph editor → Disable click-to-connect**. Drag a node or wire to the edge to scroll the graph.
+- **Organize a comp.** Color-code sections of the graph with named backdrops, follow wires with routing dots and identify sources by their thumbnails. Save layouts for reuse. Installed node templates travel with the projects that use them.
+- **Compare passes during playback.** Watch the beauty pass in one Viewer and a matte in another with OpenColorIO (OCIO) enabled. The Viewers share work and request just those passes from the same EXR, giving smoother playback on multilayer shots. Lossless caching keeps more frames in memory for scrubbing.
+
+### Color and multilayer compositing
+
+- **Grade and sample color.** Work in 32-bit float. Use Grade for tonal adjustments or HueCorrect to change saturation, luminance and spill by hue. Sample pixels or regions in the Viewer. The HDR Color Picker includes an HSV wheel, a CIE u′v′ diagram with gamut overlays, temperature and tint controls, and saved colors.
+- **Build mattes and combine passes.** CombineChannels turns selected object mattes into one alpha. CombineLayers blends passes by matching channel names. Press **K** over the graph to add **Copy** and put a matte into a plate’s alpha. Shuffle, ChannelMerge and ChannelModify give you control over individual channels.
+- **Composite and deliver.** Merge HDR plates through masks and keep overscan for downstream transforms. Render a still or an image sequence as OpenEXR, PNG or JPEG.
+
+### Keying, roto and tracking
+
+- **Pull a key and clean its edges.** Combine screen samples with MultiKeyer or use CCkey for local AI green-screen keying. Despill, apDespill and CCdespill remove spill. EdgeReconstruct recovers foreground color, and BlendSpill uses nearby clean colors and the final background to blend soft edges into the shot.
+- **Roto, paint and track.** Draw and feather animated splines, paint or clone in the Viewer, and track points or planes for stabilization and corner pins. RotoPaint stores tracked motion separately from hand animation. Adjust a Motion Take, mute it, retrack it or bake it into keys.
+- **Isolate moving subjects.** With local SAM3 in AutoMatte, box a subject to follow it beyond the selection, or use a text prompt to pick up subjects entering later. AutoMatte gives you one combined matte by default, with separate object mattes available when you need them. MatAnyone2 refines edges over time.
+
+### Transforms, lenses and image filters
+
+- **Reframe a plate.** Scale, rotate and corner-pin with a fast preview while dragging. Release to see the result with your chosen resampling filter. A 2K resize-and-rotate test on Apple silicon measured a 3× speedup with Cubic filtering and 4× with Lanczos4.
+- **Match lenses and depth of field.** Undistort and redistort with nine 3DE lens models, including animated coefficients from supported `.nk` lens exports. Warp with GridWarp, STmap or iDistort. Shape elliptical or swirling bokeh with Defocus. With a depth map, Defocus can rebuild the background behind an out-of-focus subject to soften its cutout edge. Preview the mask to see where reconstruction applies.
+- **Denoise and finish.** Denoise reduces grain across frames. With **Adaptive Multiscale Denoise**, sample a patch of grain, lock the profile for the shot and tune fine, medium and coarse noise independently. Finishing filters let you match plate grain, soften matte edges, add directional blur or create glows and light shafts.
+
+### Animation, retiming and 3D
+
+- **Animate and retime.** Edit curves and fractional-frame keys. Link parameters with supported ExprTK or Tcl expressions that follow node renames and duplication. Generate forward and backward motion vectors with MotionVector and use them in VectorBlur. FrameHold can smooth a retime and reduce ghosting where objects cross.
+- **Project onto cards.** Import FBX or Alembic cameras. Freeze or offset camera and lens animation without moving the original keys. Project images onto cards, render camera and card motion blur, and keep overscan or crop to format. Preserve the source layers and output depth plus per-object UV, motion-vector and alpha passes.
 
 ## Screenshots
 
@@ -40,14 +56,27 @@ Select a preview to open the full-size screenshot.
 
 ## Downloads
 
-**Comp 0.2.0 beta** · Released November 6, 2026 · Free to use
+**Comp 0.2.1 beta** · Released November 29, 2026 · Free to use · [Read the release notes][comp-release]
 
 | Platform | Download | Alternative | SHA-256 |
 | --- | --- | --- | --- |
-| Windows x64 | [ZIP · 1.89 GB](https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.0-beta/comp-0.2.0-windows-beta-rev-7dab684.zip) | — | [Checksums](https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.0-beta/comp-0.2.0-windows-beta-rev-7dab684.sha256) |
-| macOS Apple Silicon | [DMG · 96.3 MB](https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.0-beta/comp-0.2.0-macos-beta-rev-7dab684.dmg) | [ZIP · 82.5 MB](https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.0-beta/comp-0.2.0-macos-beta-rev-7dab684.zip) | [Checksums](https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.0-beta/comp-0.2.0-macos-beta-rev-7dab684.sha256) |
-| Linux x86-64-v2 | [AppImage · 2.06 GB](https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.0-beta/comp-0.2.0-linux-beta-rev-7dab684.AppImage) | [tar.xz · 1.97 GB](https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.0-beta/comp-0.2.0-linux-beta-rev-7dab684.tar.xz) | [Checksums](https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.0-beta/comp-0.2.0-linux-beta-rev-7dab684.sha256) |
-[Download the AI model bundle (ZIP)](https://huggingface.co/buckets/kamaz01/comp_bundles/resolve/comp_ai_bundles.zip). 
+| Windows x64 | [ZIP · 1.89 GB][comp-windows-zip] | — | [Checksums][comp-windows-checksums] |
+| macOS Apple Silicon | [DMG · 96.8 MB][comp-macos-dmg] | [ZIP · 84.0 MB][comp-macos-zip] | [Checksums][comp-macos-checksums] |
+| Linux x86-64-v2 | [AppImage · 2.10 GB][comp-linux-appimage] | [tar.xz · 1.97 GB][comp-linux-tar] | [Checksums][comp-linux-checksums] |
+
+[Download the AI model bundle (ZIP)](https://huggingface.co/buckets/kamaz01/comp_bundles/resolve/comp_ai_bundles.zip) · [All Comp and Worker releases](https://github.com/ukmsz/Comp-releases/releases)
+
+<!-- Comp release URLs -->
+
+[comp-release]: https://github.com/ukmsz/Comp-releases/releases/tag/comp-0.2.1-beta
+[comp-windows-zip]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-windows-beta-rev-36aeb4e.zip
+[comp-windows-checksums]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-windows-beta-rev-36aeb4e.sha256
+[comp-macos-dmg]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-macos-beta-rev-e537332.dmg
+[comp-macos-zip]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-macos-beta-rev-e537332.zip
+[comp-macos-checksums]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-macos-beta-rev-e537332.sha256
+[comp-linux-appimage]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-linux-beta-rev-36aeb4e.AppImage
+[comp-linux-tar]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-linux-beta-rev-36aeb4e.tar.xz
+[comp-linux-checksums]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-linux-beta-rev-36aeb4e.sha256
 
 ### Linux baseline
 
@@ -60,22 +89,22 @@ Select a preview to open the full-size screenshot.
 
 ## AI setup
 
-### Local AI in Comp 0.2
+<a id="local-ai-in-comp-02"></a>
 
-The 0.2 build includes the local runtime.
+### Local AI in Comp
 
-The same archive supports local AI in Comp 0.2 and AI Worker 0.1.2.
+Comp includes the runtime for local AI. The app and the optional AI Worker use the same model archive. [Download the model bundle (ZIP)](https://huggingface.co/buckets/kamaz01/comp_bundles/resolve/comp_ai_bundles.zip).
 
 1. Extract `comp_ai_bundles.zip`, keeping each model folder's manifest and required assets together.
 2. Select the extracted `sam3` and `mat2` folders in **Local AI settings** for the models you want to use.
 3. Enable the models and save. Resolve any initialization error before using them.
 4. For CCkey, choose a `1024` or `2048` folder inside `cckey_resolutions_mps` on macOS or `cckey_resolutions_cuda` on Windows or Linux. Match the folder to the inference resolution. The output keeps the source dimensions.
 
-Local AI uses Apple Metal (MPS) on macOS and NVIDIA CUDA on Windows or Linux. AutoMatte can use an external Worker when its local model is disabled. If an enabled local model fails, Comp reports the error rather than switching to the Worker. CCkey runs locally only.
+Local AI uses Apple Metal (MPS) on macOS and NVIDIA CUDA on Windows or Linux. AutoMatte can use an external Worker when its local model is disabled. If an enabled local model fails, Comp reports the error. CCkey runs locally only.
 
 ### Optional AI Worker 0.1.2
 
-Worker 0.1.2 runs SAM3 and MatAnyone2 in a separate process for AutoMatte. Run it on the same computer or another machine; remote processing includes frame-transfer time. Standard compositing and local AI do not need the Worker.
+Worker 0.1.2 runs SAM3 and MatAnyone2 in a separate process for AutoMatte. It can run on the same computer or another machine. For a remote Worker, allow for the time it takes to transfer frames.
 
 | Platform | Download | Alternative | SHA-256 |
 | --- | --- | --- | --- |
@@ -84,9 +113,9 @@ Worker 0.1.2 runs SAM3 and MatAnyone2 in a separate process for AutoMatte. Run i
 
 [Worker v0.1.2 release notes](https://github.com/ukmsz/Comp-releases/releases/tag/worker-v0.1.2)
 
-Model weights are not included in the Worker packages. [Download the model bundle](https://huggingface.co/buckets/kamaz01/comp_bundles/resolve/comp_ai_bundles.zip) and extract it. Worker 0.1.2 uses its `mat2` and `sam3` folders; the CCkey folders are for Comp 0.2.
+Extract the model bundle for the Worker. It uses the `mat2` and `sam3` folders. The CCkey folders are for Comp. [Download the model bundle](https://huggingface.co/buckets/kamaz01/comp_bundles/resolve/comp_ai_bundles.zip).
 
-Keep these folders and files together:
+Keep the model folders and manifests together as shown below.
 
 ```text
 <models-folder>/
@@ -103,7 +132,7 @@ Keep these folders and files together:
             └── sam3_bundle.pt
 ```
 
-Replace the placeholder paths and `TARGET`:
+Use your own paths and choose a `TARGET` in this command.
 
 ```text
 "<path-to-worker-executable>" serve \
@@ -120,7 +149,7 @@ Replace the placeholder paths and `TARGET`:
 
 Use `cuda` for an NVIDIA GPU, `mps` for an Apple GPU on macOS, or `cpu` for CPU processing. `127.0.0.1` limits connections to the same computer. Enter the Worker's address in Comp's Worker settings.
 
-To reduce memory use, add:
+These optional flags reduce memory use.
 
 ```text
 --max-propagation-history-depth 2
@@ -133,10 +162,10 @@ Follow each model's access and license terms. Hugging Face may require sign-in o
 
 ## Current limits
 
-- Compositing nodes run on the CPU. Viewer display is GPU-accelerated; AI processing has its own GPU runtime.
-- General Nuke project and gizmo import is not supported. Lens import accepts supported 3DE Nuke-format exports.
+- Compositing nodes run on the CPU. The Viewer uses the GPU for display, and local AI has its own GPU runtime.
+- Import from `.nk` files is limited to supported 3DE lens exports. Full compositing scripts and gizmos need to be recreated in Comp.
 - OFX plugins are not supported.
-- 3D scenes contain cameras and cards. Camera import supports perspective cameras; Alembic import uses Ogawa.
+- 3D scenes contain cameras and cards. Camera import supports perspective cameras and reads the Ogawa format for Alembic files.
 - Animated raster-to-shape conversion in RotoPaint is experimental.
 
 ## Community and support
