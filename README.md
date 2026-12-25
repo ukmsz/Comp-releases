@@ -1,110 +1,178 @@
 # Comp
 
-Independent node-based compositing software for everyone.
+Comp is a node-based compositing application for Windows, macOS and Linux. It processes images in 32-bit floating point and supports multilayer OpenEXR files and OpenColorIO.
 
-Key, roto, paint, track and build 3D projections on Windows, macOS and Linux.
+[Release notes for 0.3.0][comp-release] · [Screenshots](#screenshots) · [Features](#features) · [Movie support](#movie-support) · [AI setup](#ai-setup) · [Support](#community-and-support)
 
-[Download Comp 0.2.1 beta](#downloads) · [Features](#features) · [Release notes][comp-release] · [Screenshots](#screenshots) · [AI setup](#ai-setup) · [Community](#community-and-support)
+## Downloads
 
-![Comp workspace with a sunset composite, node graph and parameter controls.](./screenshots/comp-workspace.webp)
+**Comp 0.3.0 beta** · Build 417 · Free to use
+
+| Platform | Download | Alternative | SHA-256 |
+| --- | --- | --- | --- |
+| Windows x64 | [ZIP · 2.03 GB][comp-windows-zip] | — | [Checksums][comp-windows-checksums] |
+| macOS 12+ on Apple silicon | [DMG · 124.0 MB][comp-macos-dmg] | [ZIP · 106.4 MB][comp-macos-zip] | [Checksums][comp-macos-checksums] |
+| Linux x86-64-v2 | [AppImage · 2.09 GB][comp-linux-appimage] | [tar.xz · 1.97 GB][comp-linux-tar] | [Checksums][comp-linux-checksums] |
+
+Extract the Windows ZIP before launching Comp. On macOS, open the DMG and drag Comp into Applications. On Linux, make the AppImage executable or extract the tarball.
+
+[AI model archive](#ai-setup) · [All Comp and Worker releases](https://github.com/ukmsz/Comp-releases/releases)
+
+<!-- Comp release URLs -->
+
+[comp-release]: https://github.com/ukmsz/Comp-releases/releases/tag/comp-0.3.0-beta
+[comp-windows-zip]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.3.0-beta/comp-0.3.0-windows-beta-rev-bd06a3b.zip
+[comp-windows-checksums]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.3.0-beta/comp-0.3.0-windows-beta-rev-bd06a3b.sha256
+[comp-macos-dmg]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.3.0-beta/comp-0.3.0-macos-beta-rev-8890e93.dmg
+[comp-macos-zip]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.3.0-beta/comp-0.3.0-macos-beta-rev-8890e93.zip
+[comp-macos-checksums]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.3.0-beta/comp-0.3.0-macos-beta-rev-8890e93.sha256
+[comp-linux-appimage]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.3.0-beta/comp-0.3.0-linux-beta-rev-bd06a3b.AppImage
+[comp-linux-tar]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.3.0-beta/comp-0.3.0-linux-beta-rev-bd06a3b.tar.xz
+[comp-linux-checksums]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.3.0-beta/comp-0.3.0-linux-beta-rev-bd06a3b.sha256
+
+### Linux baseline
+
+The Linux packages require an x86-64-v2 CPU, glibc 2.34 or later, and a C++ runtime providing `GLIBCXX_3.4.29` and `CXXABI_1.3.13`. Target distributions are Ubuntu 22.04+, Debian 12+, Rocky Linux 9+ and AlmaLinux 9+.
+
+## Screenshots
+
+<a href="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/comp-workspace.png"><img src="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/thumbnails/comp-workspace.webp" width="100%" alt="Comp workspace with a sunset composite in the Viewer, the timeline, a node graph and floating Grade controls"></a>
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/comp-3d-wireframe.png"><img src="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/thumbnails/comp-3d-wireframe.webp" width="240" alt="Wireframe over a window mesh with transform handles"></a><br>
+      3D Viewer in Surface + Wireframe mode
+    </td>
+    <td align="center">
+      <a href="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/comp-graph-routing.png"><img src="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/thumbnails/comp-graph-routing.webp" width="240" alt="Mask connections between grading and compositing nodes in the Comp Editor"></a><br>
+      Node graph and mask connections
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/comp-viewer-contactsheet.png"><img src="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/thumbnails/comp-viewer-contactsheet.webp" width="240" alt="Lighting passes and CryptoMaterial layers displayed in a grid"></a><br>
+      Viewer Contactsheet
+    </td>
+    <td align="center">
+      <a href="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/comp-alphagen-settings.png"><img src="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/thumbnails/comp-alphagen-settings.webp" width="240" alt="AlphaGen model paths and temporary disk quota in Local AI settings"></a><br>
+      Local AI settings for AlphaGen
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/comp-keying.webp"><img src="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/thumbnails/comp-keying.webp" alt="Wipe between the green screen and the composite across the actor’s hair"></a><br>
+      Green screen and composite
+    </td>
+    <td align="center">
+      <a href="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/comp-automatte.webp"><img src="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/thumbnails/comp-automatte.webp" alt="Source footage and the matte for a walking subject"></a><br>
+      AutoMatte selection
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/comp-content-browser.png"><img src="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/thumbnails/comp-content-browser.webp" width="240" alt="Content Browser showing a MOV preview, frame count, frame rate and dimensions"></a><br>
+      Content Browser movie preview
+    </td>
+    <td align="center">
+      <a href="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/comp-color-tools.webp"><img src="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/thumbnails/comp-color-tools.webp" alt="Color swatches and a hue adjustment curve"></a><br>
+      <a href="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/comp-color-picker.webp">Color Picker</a> and <a href="https://raw.githubusercontent.com/ukmsz/Comp-releases/HEAD/screenshots/comp-huecorrect.webp">HueCorrect</a>
+    </td>
+  </tr>
+</table>
 
 <a id="comp-02-features"></a>
 
 ## Features
 
-### Footage, node graphs and playback
+### File formats
 
-- **Browse footage.** Preview sequences and inspect EXR passes before importing. Import stills and sequences from paths with non-Latin file or folder names. **Favorites** reopens saved locations. **Stop** ends a scan and keeps its results. Right-click a result to open it, show it in your file browser, copy its path or add it to Favorites.
-- **Wire a graph.** By default, you can drag wires the traditional way or click two ports in turn. Drag an existing wire to reconnect it. For drag-only wiring, enable **Settings → General → Graph editor → Disable click-to-connect**. Drag a node or wire to the edge to scroll the graph.
-- **Organize a comp.** Color-code sections of the graph with named backdrops, follow wires with routing dots and identify sources by their thumbnails. Save layouts for reuse. Installed node templates travel with the projects that use them.
-- **Compare passes during playback.** Watch the beauty pass in one Viewer and a matte in another with OpenColorIO (OCIO) enabled. The Viewers share work and request just those passes from the same EXR, giving smoother playback on multilayer shots. Lossless caching keeps more frames in memory for scrubbing.
+**Input** and **Output** both support OpenColorIO conversion and raw color values.
 
-### Color and multilayer compositing
+| Format | Input reads | Output writes |
+| --- | --- | --- |
+| OpenEXR (including multilayer), PNG, JPEG | Stills and sequences | Stills and sequences |
+| TIFF, BMP | Stills and sequences | No |
+| Photoshop PSD | RGB composite, raster layers and masks | No |
+| [MOV, MP4](#movie-support) | Video only | Video only |
 
-- **Grade and sample color.** Work in 32-bit float. Use Grade for tonal adjustments or HueCorrect to change saturation, luminance and spill by hue. Sample pixels or regions in the Viewer. The HDR Color Picker includes an HSV wheel, a CIE u′v′ diagram with gamut overlays, temperature and tint controls, and saved colors.
-- **Build mattes and combine passes.** CombineChannels turns selected object mattes into one alpha. CombineLayers blends passes by matching channel names. Press **K** over the graph to add **Copy** and put a matte into a plate’s alpha. Shuffle, ChannelMerge and ChannelModify give you control over individual channels.
-- **Composite and deliver.** Merge HDR plates through masks and keep overscan for downstream transforms. Render a still or an image sequence as OpenEXR, PNG or JPEG.
+### Compositing
 
-### Keying, roto and tracking
+- **Layers and channels.** Combine render passes, copy channels between images and extract object, material or asset mattes with Cryptomatte.
+- **Color.** Grade adjusts the image as a whole. ColorCorrect targets shadows, midtones and highlights. HueCorrect targets individual hues. OCIODisplay applies or reverses a display transform.
+- **Keying.** Keyer extracts mattes by luminance, channel or screen color. MultiKeyer combines multiple screen samples. EdgeReconstruct and BlendSpill correct color at matte edges.
+- **Transforms.** Crop removes overscan or changes the output format. LensDistortion applies or removes distortion using nine 3DE lens models.
+- **Grain.** Denoise estimates noise from a plate sample. AdaptiveRegrain uses the original and denoised plates to restore grain after cleanup.
 
-- **Pull a key and clean its edges.** Combine screen samples with MultiKeyer or use CCkey for local AI green-screen keying. Despill, apDespill and CCdespill remove spill. EdgeReconstruct recovers foreground color, and BlendSpill uses nearby clean colors and the final background to blend soft edges into the shot.
-- **Roto, paint and track.** Draw and feather animated splines, paint or clone in the Viewer, and track points or planes for stabilization and corner pins. RotoPaint stores tracked motion separately from hand animation. Adjust a Motion Take, mute it, retrack it or bake it into keys.
-- **Isolate moving subjects.** With local SAM3 in AutoMatte, box a subject to follow it beyond the selection, or use a text prompt to pick up subjects entering later. AutoMatte gives you one combined matte by default, with separate object mattes available when you need them. MatAnyone2 refines edges over time.
+### Roto, tracking and 3D
 
-### Transforms, lenses and image filters
+- **RotoPaint** supports animated splines, paint and clone strokes. Tracked motion stays separate from hand animation. Temporal Vectorize (experimental) converts a matte sequence into editable splines.
+- **Point and planar tracking** support stabilization, matchmoving and corner pins. VectorDistort uses MotionVector output or SmartVector EXRs to attach artwork to a moving surface.
+- **3D projections.** ReadGeo imports OBJ, FBX and Ogawa Alembic meshes. Material Bind assigns textures and camera projections to objects or material slots. Comp imports perspective cameras from FBX and Alembic.
 
-- **Reframe a plate.** Scale, rotate and corner-pin with a fast preview while dragging. Release to see the result with your chosen resampling filter. A 2K resize-and-rotate test on Apple silicon measured a 3× speedup with Cubic filtering and 4× with Lanczos4.
-- **Match lenses and depth of field.** Undistort and redistort with nine 3DE lens models, including animated coefficients from supported `.nk` lens exports. Warp with GridWarp, STmap or iDistort. Shape elliptical or swirling bokeh with Defocus. With a depth map, Defocus can rebuild the background behind an out-of-focus subject to soften its cutout edge. Preview the mask to see where reconstruction applies.
-- **Denoise and finish.** Denoise reduces grain across frames. With **Adaptive Multiscale Denoise**, sample a patch of grain, lock the profile for the shot and tune fine, medium and coarse noise independently. Finishing filters let you match plate grain, soften matte edges, add directional blur or create glows and light shafts.
+### Workspace
 
-### Animation, retiming and 3D
+- **Viewer.** Compare layers in a contact sheet or pin a pixel or region to follow its values across frames.
+- **Graph.** Edit parameters in the dock, a floating window or a right-click popup.
+- **Animation.** Edit fractional-frame keys in the Curve Editor or link parameters using a subset of ExprTk or Tcl.
 
-- **Animate and retime.** Edit curves and fractional-frame keys. Link parameters with supported ExprTK or Tcl expressions that follow node renames and duplication. Generate forward and backward motion vectors with MotionVector and use them in VectorBlur. FrameHold can smooth a retime and reduce ghosting where objects cross.
-- **Project onto cards.** Import FBX or Alembic cameras. Freeze or offset camera and lens animation without moving the original keys. Project images onto cards, render camera and card motion blur, and keep overscan or crop to format. Preserve the source layers and output depth plus per-object UV, motion-vector and alpha passes.
+## Movie support
 
-## Screenshots
+Comp reads constant-frame-rate MOV and MP4 clips with supported H.264, HEVC, ProRes and DNxHD profiles on all three platforms. The table shows which codecs each platform can write.
 
-Select a preview to open the full-size screenshot.
-
-| 3D projections | Keying and edge treatment |
-| :---: | :---: |
-| [![3D projections](./screenshots/thumbnails/comp-3d-projections.webp)](./screenshots/comp-3d-projections.webp) | [![Keying and edge treatment](./screenshots/thumbnails/comp-keying.webp)](./screenshots/comp-keying.webp) |
-| **AutoMatte** | **[Color Picker](./screenshots/comp-color-picker.webp) and [HueCorrect](./screenshots/comp-huecorrect.webp)** |
-| [![AutoMatte](./screenshots/thumbnails/comp-automatte.webp)](./screenshots/comp-automatte.webp) | [![Color Picker and HueCorrect side by side](./screenshots/thumbnails/comp-color-tools.webp)](./screenshots/comp-color-tools.webp) |
-| **Graph editor and backdrops** | **Content browser** |
-| [![Graph editor and backdrops](./screenshots/thumbnails/comp-node-graph.webp)](./screenshots/comp-node-graph.webp) | [![Content browser](./screenshots/thumbnails/comp-content-browser.webp)](./screenshots/comp-content-browser.webp) |
-
-## Downloads
-
-**Comp 0.2.1 beta** · Released November 29, 2026 · Free to use · [Read the release notes][comp-release]
-
-| Platform | Download | Alternative | SHA-256 |
+| Platform | H.264 in MOV or MP4 | HEVC in MOV or MP4 | ProRes in MOV |
 | --- | --- | --- | --- |
-| Windows x64 | [ZIP · 1.89 GB][comp-windows-zip] | — | [Checksums][comp-windows-checksums] |
-| macOS Apple Silicon | [DMG · 96.8 MB][comp-macos-dmg] | [ZIP · 84.0 MB][comp-macos-zip] | [Checksums][comp-macos-checksums] |
-| Linux x86-64-v2 | [AppImage · 2.10 GB][comp-linux-appimage] | [tar.xz · 1.97 GB][comp-linux-tar] | [Checksums][comp-linux-checksums] |
+| Windows x64 | Software | No | No |
+| macOS on Apple silicon | Yes | Hardware encoder required | Yes |
+| Linux x86-64 | NVIDIA or VA-API | NVIDIA or VA-API | Software |
 
-[Download the AI model bundle (ZIP)](https://huggingface.co/buckets/kamaz01/comp_bundles/resolve/comp_ai_bundles.zip) · [All Comp and Worker releases](https://github.com/ukmsz/Comp-releases/releases)
-
-<!-- Comp release URLs -->
-
-[comp-release]: https://github.com/ukmsz/Comp-releases/releases/tag/comp-0.2.1-beta
-[comp-windows-zip]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-windows-beta-rev-36aeb4e.zip
-[comp-windows-checksums]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-windows-beta-rev-36aeb4e.sha256
-[comp-macos-dmg]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-macos-beta-rev-e537332.dmg
-[comp-macos-zip]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-macos-beta-rev-e537332.zip
-[comp-macos-checksums]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-macos-beta-rev-e537332.sha256
-[comp-linux-appimage]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-linux-beta-rev-36aeb4e.AppImage
-[comp-linux-tar]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-linux-beta-rev-36aeb4e.tar.xz
-[comp-linux-checksums]: https://github.com/ukmsz/Comp-releases/releases/download/comp-0.2.1-beta/comp-0.2.1-linux-beta-rev-36aeb4e.sha256
-
-### Linux baseline
-
-| Requirement | Baseline |
-| --- | --- |
-| CPU | 64-bit Intel/AMD, **x86-64-v2** |
-| glibc | **2.34+** |
-| C++ runtime | `GLIBCXX_3.4.29`, `CXXABI_1.3.13` |
-| Target distributions | **Ubuntu 22.04+**, **Debian 12+**, **Rocky/AlmaLinux 9+** |
+ProRes 4444 and 4444 XQ support straight alpha. Writing these profiles on macOS requires version 13 or later.
 
 ## AI setup
+
+[Download the model archive for Comp 0.3.0 (ZIP · 26.46 GB)](https://huggingface.co/buckets/kamaz01/comp_bundles/resolve/comp_ai_bundles.zip) · [SHA-256](https://huggingface.co/buckets/kamaz01/comp_bundles/resolve/comp_ai_bundles.zip.sha256)
+
+Comp includes the AI runtimes. Only AutoMatte, CCkey and AlphaGen need model files. If your archive lacks the `alphagen` folder, download the current ZIP to use AlphaGen.
 
 <a id="local-ai-in-comp-02"></a>
 
 ### Local AI in Comp
 
-Comp includes the runtime for local AI. The app and the optional AI Worker use the same model archive. [Download the model bundle (ZIP)](https://huggingface.co/buckets/kamaz01/comp_bundles/resolve/comp_ai_bundles.zip).
+Extract the archive with its folder structure intact. In **Settings → Local AI**, enable Local AI, then select and enable the models you intend to use. Save the settings and check the model status.
 
-1. Extract `comp_ai_bundles.zip`, keeping each model folder's manifest and required assets together.
-2. Select the extracted `sam3` and `mat2` folders in **Local AI settings** for the models you want to use.
-3. Enable the models and save. Resolve any initialization error before using them.
-4. For CCkey, choose a `1024` or `2048` folder inside `cckey_resolutions_mps` on macOS or `cckey_resolutions_cuda` on Windows or Linux. Match the folder to the inference resolution. The output keeps the source dimensions.
+| Node | Function | Selection in Local AI |
+| --- | --- | --- |
+| AutoMatte | SAM3 for subject selection and tracking | `sam3` folder |
+| AutoMatte | MatAnyone2 for edge refinement | `mat2` folder |
+| CCkey | Green-screen keying | `cckey_resolutions_mps` on macOS or `cckey_resolutions_cuda` on Windows and Linux |
+| AlphaGen | Generate an alpha matte from an RGB sequence | [Folded model folder and video VAE](#alphagen) |
 
-Local AI uses Apple Metal (MPS) on macOS and NVIDIA CUDA on Windows or Linux. AutoMatte can use an external Worker when its local model is disabled. If an enabled local model fails, Comp reports the error. CCkey runs locally only.
+For CCkey, select the parent folder shown above as **Model folder**. Set **Inference resolution** to **1024 × 1024** or **2048 × 2048**. Comp loads the matching subfolder automatically.
+
+AutoMatte and CCkey use Metal (MPS) on Apple silicon and NVIDIA CUDA on Windows and Linux. AutoMatte can use the optional Worker when the corresponding local model is disabled.
+
+### AlphaGen
+
+AlphaGen uses Metal on Apple silicon and CUDA on Windows and Linux. CUDA generation requires an NVIDIA GPU with compute capability 8.0 or later. The CUDA runtime targets cards with 16 GB of VRAM.
+
+In **Settings → Local AI → AlphaGen**, select these paths inside the extracted `comp_ai_bundles` folder.
+
+- **Folded model folder** — `alphagen/models/profile`
+- **Conv video VAE** — `alphagen/models/conv.safetensors`
+
+Before generating a matte, disable the following local models and save the settings.
+
+- **macOS** — Disable MAT2 and CCkey. SAM3 can stay enabled. Wait for any active SAM3 tracking to finish.
+- **Windows and Linux** — Disable MAT2, CCkey and SAM3.
+
+The first setup reads about 23 GB to verify the weights. Wait for **Configured** or **Ready** before using **Generate Range** on the AlphaGen node. If you replace the weights, disable AlphaGen and save, then enable it and save again.
 
 ### Optional AI Worker 0.1.2
 
-Worker 0.1.2 runs SAM3 and MatAnyone2 in a separate process for AutoMatte. It can run on the same computer or another machine. For a remote Worker, allow for the time it takes to transfer frames.
+Worker 0.1.2 runs SAM3 and MatAnyone2 for AutoMatte on the same machine or over a network. CCkey and AlphaGen run in Comp.
+
+<details>
+<summary>Worker downloads and setup</summary>
 
 | Platform | Download | Alternative | SHA-256 |
 | --- | --- | --- | --- |
@@ -113,9 +181,9 @@ Worker 0.1.2 runs SAM3 and MatAnyone2 in a separate process for AutoMatte. It ca
 
 [Worker v0.1.2 release notes](https://github.com/ukmsz/Comp-releases/releases/tag/worker-v0.1.2)
 
-Extract the model bundle for the Worker. It uses the `mat2` and `sam3` folders. The CCkey folders are for Comp. [Download the model bundle](https://huggingface.co/buckets/kamaz01/comp_bundles/resolve/comp_ai_bundles.zip).
+Use the `mat2` and `sam3` folders from the [same model bundle](#local-ai-in-comp).
 
-Keep the model folders and manifests together as shown below.
+The Worker reads these files from the extracted archive.
 
 ```text
 <models-folder>/
@@ -158,15 +226,15 @@ These optional flags reduce memory use.
 
 The command uses Unix-style line continuation. In PowerShell, put it on one line or replace each trailing `\` with a PowerShell backtick.
 
+</details>
+
 Follow each model's access and license terms. Hugging Face may require sign-in or acceptance of repository conditions before downloading.
 
 ## Current limits
 
-- Compositing nodes run on the CPU. The Viewer uses the GPU for display, and local AI has its own GPU runtime.
-- Import from `.nk` files is limited to supported 3DE lens exports. Full compositing scripts and gizmos need to be recreated in Comp.
-- OFX plugins are not supported.
-- 3D scenes contain cameras and cards. Camera import supports perspective cameras and reads the Ogawa format for Alembic files.
-- Animated raster-to-shape conversion in RotoPaint is experimental.
+- Comp 0.2.1 cannot open project format 2.2. When a paint dab or stroke profile requires an upgrade, use **Save As** to keep the original project.
+- Comp imports supported 3DE lens exports from `.nk` files. Full Nuke scripts, gizmos and OFX plug-ins are unsupported.
+- Compositing runs on the CPU. The Viewer, local AI and some media operations use the GPU where available.
 
 ## Community and support
 
@@ -180,9 +248,12 @@ For bug reports, include your Comp build, operating system and steps to reproduc
 
 Comp uses a proprietary license. See [COMP-LICENSE.txt](COMP-LICENSE.txt) and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) for the application terms and dependency notices.
 
-**CCkey is based on [Corridor Crew Keyer 1](https://github.com/nikopueringer/CorridorKey).** AutoMatte uses [SAM3](https://github.com/facebookresearch/sam3) and [MatAnyone2](https://github.com/pq-yang/MatAnyone2). AI models have separate licenses and access conditions.
+CCkey is based on [Corridor Crew Keyer 1](https://github.com/nikopueringer/CorridorKey). AutoMatte uses [SAM3](https://github.com/facebookresearch/sam3) and [MatAnyone2](https://github.com/pq-yang/MatAnyone2). AlphaGen uses [LTX Alpha Gen](https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Alpha-Gen). AI models have separate licenses and access conditions.
 
-### Related projects, papers and dependencies
+The packages include [FFmpeg](https://ffmpeg.org/) libraries. See the notices in your download for library versions and build information.
+
+<details>
+<summary>Related projects, papers and dependencies</summary>
 
 - [MatAnyone2](https://github.com/pq-yang/MatAnyone2) ([project page](https://pq-yang.github.io/projects/MatAnyone2/))
 - [SAM3](https://github.com/facebookresearch/sam3) ([Meta research page](https://ai.meta.com/research/sam3/), [SAM3.1 model weights](https://huggingface.co/facebook/sam3.1))
@@ -199,3 +270,5 @@ Comp uses a proprietary license. See [COMP-LICENSE.txt](COMP-LICENSE.txt) and [T
 - [Tcl/Tk](https://www.tcl-lang.org/)
 - [OpenEXR](https://github.com/AcademySoftwareFoundation/openexr) / [Imath](https://github.com/AcademySoftwareFoundation/Imath)
 - [OpenMP](https://www.openmp.org/specifications/)
+
+</details>
